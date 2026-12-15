@@ -171,7 +171,7 @@ Report required market families: match ML; individual-game winner; match/game PO
 
 ## 7. Repository integration and implementation sequence
 
-Before editing: inspect actual current code and all callers; preserve unrelated Cline/Codex modifications. Do not reuse ATP synthetic seeds or surface ratings. Existing `market_contract.py`, `market_evaluation.py`, `market_registry.py` and `core/market_handicapper.py` are integration candidates, not assumed correct for new table-tennis units/settlements. Review their behavior first.
+Before editing: inspect actual current code and all callers; preserve unrelated Cline/Codex modifications. Do not reuse ATP synthetic seeds or surface ratings. Existing `market_contract.py`, `market_evaluation.py`, `market_registry.py` and `core/market_pricing.py` are integration candidates, not assumed correct for new table-tennis units/settlements. Review their behavior first.
 
 1. Add `table_tennis/provider_discovery.py`: coverage probe and captured-sample manifest; exact Czech-only IDs.
 2. Add `table_tennis/sources.py`: authenticated provider adapters and optional named-site Playwright discovery. Separate provider environment keys; never point the existing Odds API token at a different vendor.

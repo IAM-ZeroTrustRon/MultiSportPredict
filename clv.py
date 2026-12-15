@@ -23,7 +23,7 @@ import json
 import math
 
 from core.historical_storage import DB_PATH, get_odds_snapshots
-from core.market_handicapper import american_to_decimal, devig_market
+from core.market_pricing import american_to_decimal, devig_market
 
 LINE_TOLERANCE = 1e-9
 DEVIG_METHOD = "power"

@@ -23,7 +23,7 @@ from core.schemas import (
     create_base_prediction,
     add_confidence_to_prediction,
 )
-from core.market_handicapper import (
+from core.market_pricing import (
     devig_market,
     calculate_ev,
     kelly_stake_fraction,

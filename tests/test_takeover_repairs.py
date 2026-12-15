@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from core.market_handicapper import devig_power
+from core.market_pricing import devig_power
 from models.score_ratings import fair_probabilities
 import msp_workflow as workflow
 import grade_predictions as grading

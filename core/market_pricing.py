@@ -1,5 +1,5 @@
 """
-core/market_handicapper.py - Top-Down (+EV) Market-Based Handicapping Engine.
+core/market_pricing.py - Top-Down (+EV) Market-Based Handicapping Engine.
 
 Implements financial exchange models for sports betting:
 1. Implied probability and overround conversion (American & Decimal).

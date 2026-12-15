@@ -57,7 +57,7 @@ Features:
 ---
 
 ### 3. ✅ BETTING SLIP GENERATOR
-**File:** `run_valencia_barcelona_betting_slip.py`
+**File:** `run_valencia_barcelona_market_analysis.py`
 
 Three Professional Betting Slips Generated:
 
@@ -208,7 +208,7 @@ Features of Betting Slip Generator:
 MultiSportPredict/
 ├── run_valencia_barcelona_basketball_analysis.py (250 lines)
 ├── run_valencia_barcelona_enhanced_analysis.py (500+ lines)
-├── run_valencia_barcelona_betting_slip.py (350+ lines)
+├── run_valencia_barcelona_market_analysis.py (350+ lines)
 └── VALENCIA_BARCELONA_COMPLETE_ANALYSIS.md (600+ lines)
 ```
 

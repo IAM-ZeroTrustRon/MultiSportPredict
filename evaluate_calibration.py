@@ -60,7 +60,7 @@ def decimal(price):
 
 def devig(price_a, price_b):
     """Power de-vig via the repo implementation; None when it cannot apply."""
-    from core.market_handicapper import devig_power, implied_probability
+    from core.market_pricing import devig_power, implied_probability
     try:
         fair = devig_power([implied_probability(price_a), implied_probability(price_b)])
     except (ValueError, TypeError, ZeroDivisionError):

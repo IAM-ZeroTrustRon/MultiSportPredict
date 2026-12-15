@@ -121,7 +121,7 @@
 ## Output Files Location
 All analysis results are stored in the `output/` directory:
 - JSON files contain detailed model projections and recommendations
-- `BETTING_RECOMMENDATIONS_LOG.md` contains summarized betting recommendations
+- `MARKET_RECOMMENDATIONS_LOG.md` contains summarized betting recommendations
 - This file provides a complete match listing
 
 ---

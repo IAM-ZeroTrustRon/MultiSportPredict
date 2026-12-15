@@ -3,7 +3,7 @@ import math
 from collections import Counter
 import numpy as np
 
-from core.market_handicapper import american_to_decimal, devig_market, kelly_stake_fraction
+from core.market_pricing import american_to_decimal, devig_market, kelly_stake_fraction
 
 # Position sizing mirrors the documented handicap policy: a quarter of full
 # Kelly on the offered price, capped at 5% of bankroll.

@@ -258,7 +258,7 @@ against its own de-vigged probability returns roughly minus the book's margin
 and would never recommend anything, so it is not used for EV or sizing.
 
 `stake_size` is the recommended side's fraction, computed with
-`core.market_handicapper.kelly_stake_fraction` on the model probability and the
+`core.market_pricing.kelly_stake_fraction` on the model probability and the
 offered decimal price. It is `None` — never an invented number — when there is
 no +5% EV pick, a price is missing, the line carries push mass (an integer line
 is not a binary settlement), or the row is projection-only. The value persists
