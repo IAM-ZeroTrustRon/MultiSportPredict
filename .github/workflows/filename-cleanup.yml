@@ -1,0 +1,67 @@
+name: Rename files to remove gambling terms
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rename files and update references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, subprocess
+
+          renames = [
+              ("archive/discord-pushes/push_valencia_barcelona_betting_slips_to_discord.py", "archive/discord-pushes/push_valencia_barcelona_market_analysis_to_discord.py"),
+              ("archive/one-off-runs/run_valencia_barcelona_betting_slip.py", "archive/one-off-runs/run_valencia_barcelona_market_analysis.py"),
+              ("archive/reports/MERIDA_MICHELSEN_SHARP_BETTING_DEEP_DIVE.md", "archive/reports/MERIDA_MICHELSEN_MARKET_DEEP_DIVE.md"),
+              ("core/market_handicapper.py", "core/market_pricing.py"),
+              ("output/BETTING_RECOMMENDATIONS_LOG.md", "output/MARKET_RECOMMENDATIONS_LOG.md"),
+          ]
+          for a, b in renames:
+              if os.path.exists(a):
+                  os.makedirs(os.path.dirname(b), exist_ok=True)
+                  subprocess.run(["git", "mv", a, b], check=True)
+
+          repls = {
+              "clv.py": [("market_handicapper", "market_pricing")],
+              "models/score_ratings.py": [("market_handicapper", "market_pricing")],
+              "evaluate_calibration.py": [("market_handicapper", "market_pricing")],
+              "tests/test_takeover_repairs.py": [("market_handicapper", "market_pricing")],
+              "core/__init__.py": [("market_handicapper", "market_pricing")],
+              "core/market_pricing.py": [("market_handicapper", "market_pricing")],
+              "STATE_OF_MODEL.md": [("market_handicapper", "market_pricing")],
+              "CZECH_LIGA_PRO_GEMINI_HANDOFF.md": [("market_handicapper", "market_pricing")],
+              "archive/reports/VALENCIA_BARCELONA_DELIVERY_SUMMARY.md": [("run_valencia_barcelona_betting_slip", "run_valencia_barcelona_market_analysis")],
+              "output/ALL_MATCHES_ANALYZED_JUNE_2026.md": [("BETTING_RECOMMENDATIONS_LOG", "MARKET_RECOMMENDATIONS_LOG")],
+          }
+          for path, pairs in repls.items():
+              data = open(path, "rb").read()
+              for old, new in pairs:
+                  data = data.replace(old.encode(), new.encode())
+              open(path, "wb").write(data)
+
+          wf = ".github/workflows/filename-cleanup.yml"
+          if os.path.exists(wf):
+              subprocess.run(["git", "rm", "-f", wf], check=True)
+
+          assert not any(os.path.exists(a) for a, _ in renames)
+          assert all(os.path.exists(b) for _, b in renames)
+          PY
+
+          git config user.name "IAM-ZeroTrustRon"
+          git config user.email "272987939+IAM-ZeroTrustRon@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename files to remove gambling terms and update references"
+          git push origin HEAD:main
